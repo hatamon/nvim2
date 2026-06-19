@@ -56,7 +56,7 @@ return {
       buffer_delete_others = "<cmd>BdeleteOthers<cr>"
     },
   },
-  none_ls = {
+  lsp = {
     actions = {
       buffer_format = "<cmd>lua require('conform').format({ timeout_ms = 5000 })<cr>",
       definition_go = "<cmd>lua vim.lsp.buf.definition()<cr>",

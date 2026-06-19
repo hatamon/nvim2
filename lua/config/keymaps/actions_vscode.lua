@@ -64,7 +64,7 @@ return {
       buffer_delete_others = call("workbench.action.closeOtherEditors"),
     },
   },
-  none_ls = {
+  lsp = {
     actions = {
       buffer_format = call("editor.action.formatDocument"),
       definition_go = call("editor.action.revealDefinition"),

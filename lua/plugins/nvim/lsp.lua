@@ -7,18 +7,18 @@
 --            vim.lsp.config / enable
 --                          │
 --         ┌────────────────┼──────────────┐
---         │                                │
---   nvim-lspconfig                  none-ls.nvim
---  (LSP定義集)                    (fake LSP)
---         │                                │
---         └──────────────┬─────────────────┘
---                        │
---                    mason.nvim
---                        │
---         ┌──────────────┴──────────────┐
---         │                             │
--- mason-lspconfig              mason-null-ls
--- (LSP install)                (formatter install)
+--         │                │              │
+--   nvim-lspconfig    conform.nvim   nvim-lint
+--  (LSP定義集)      (外部formatter)  (eslint_d)
+--         │                │              │
+--         └────────┬───────┴──────────────┘
+--                  │
+--              mason.nvim
+--                  │
+--      ┌───────────┴───────────┐
+--      │                       │
+-- mason-lspconfig      mason-tool-installer
+-- (LSP install)        (formatter/linter install)
 
 return {
   {
@@ -35,6 +35,11 @@ return {
     opts = {
       ensure_installed = { "ts_ls", "lua_ls" },
       automatic_installation = true,
+      handlers = {
+        function(server_name)
+          vim.lsp.enable(server_name)
+        end,
+      },
     },
   },
   {
@@ -45,6 +50,16 @@ return {
   },
   {
     "neovim/nvim-lspconfig",
+    config = function()
+      vim.lsp.config("lua_ls", {
+        settings = {
+          Lua = {
+            diagnostics = { globals = { "vim" } },
+            workspace = { checkThirdParty = false },
+          },
+        },
+      })
+    end,
   },
   {
     "seblyng/roslyn.nvim",

@@ -36,13 +36,7 @@ if not vim.g.vscode then
   vim.g.loaded_python3_provider = 0
   vim.g.loaded_node_provider = 0 -- npmはLSPインストールに使うけどNeovim内プロバイダーは不要
 
-  ---- vim-matchup 高速化
-  vim.g.matchup_matchparen_offscreen = {}
-  vim.g.matchup_matchparen_timeout = 100
-  vim.g.matchup_matchparen_deferred = 1
-
   ---- nvim 高速化
-  vim.opt.lazyredraw = true
   vim.opt.ttyfast = true
 
   if jit.os == "Windows" then

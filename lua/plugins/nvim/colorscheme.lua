@@ -11,14 +11,13 @@ return {
         integrations = {
           cmp = true,
           gitsigns = true,
-          nvimtree = true,
+          neotree = true,
           treesitter = true,
           notify = true,
           mini = {
             enabled = true,
             indentscope_color = "",
           },
-          -- さっき入れたプラグインたちとの連携
           native_lsp = {
             enabled = true,
             virtual_text = {
@@ -36,7 +35,6 @@ return {
           },
           telescope = { enabled = true },
           bufferline = true,
-          neotree = true,
         },
       })
 

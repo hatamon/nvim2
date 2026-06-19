@@ -39,7 +39,7 @@ return {
     { "<leader>ba", "buffer_delete_all", "Delete All Buffers" },
     { "<leader>bo", "buffer_delete_others", "Delete Other Buffers" },
   },
-  none_ls = {
+  lsp = {
     { "<leader>fo", "buffer_format", "Format Document" },
     { "<F12>", "definition_go", "Go to Definition" },
     { "<leader>dd", "definition_go", "Go to Definition" },
