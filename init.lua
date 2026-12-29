@@ -9,7 +9,7 @@ require("config.keymaps")
 
 -- lazy.nvimのセットアップ (公式サイトの標準的なインストールスクリプト)
 local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not vim.loop.fs_stat(lazypath) then
+if not vim.uv.fs_stat(lazypath) then
   vim.fn.system({
     "git",
     "clone",
@@ -26,11 +26,9 @@ local spec = {
   { import = "plugins.common" },
 }
 
-if vim.g.vscode then
-  -- VSCode内なら vscode フォルダのみ読み込む
-  table.insert(spec, { import = "plugins.vscode" })
-else
+if not vim.g.vscode then
   -- 通常のNeovimなら nvim フォルダを読み込む
+  -- VSCode 側は共通プラグインとキーマップだけを使う
   table.insert(spec, { import = "plugins.nvim" })
 end
 

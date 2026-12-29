@@ -61,7 +61,7 @@ return {
     -- 変更内容の操作
     { "<leader>gp", "git_preview_hunk", "Preview Hunk" },
     { "<leader>gb", "git_blame_line", "Blame Line" },
-    { "<leader>gd", "git_diffthis", desc = "Diff This" },
+    { "<leader>gd", "git_diffthis", "Diff This" },
     -- 変更の取り消し（Undo的な）
     { "<leader>gx", "git_reset_hunk", "Reset Hunk" },
   },

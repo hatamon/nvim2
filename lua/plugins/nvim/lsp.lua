@@ -22,7 +22,7 @@
 
 return {
   {
-    "williamboman/mason.nvim",
+    "mason-org/mason.nvim",
     opts = {
       registries = {
         "github:mason-org/mason-registry", -- 標準
@@ -31,26 +31,12 @@ return {
     },
   },
   {
-    "williamboman/mason-lspconfig.nvim",
-    opts = {
-      ensure_installed = { "ts_ls", "lua_ls" },
-      automatic_installation = true,
-      handlers = {
-        function(server_name)
-          vim.lsp.enable(server_name)
-        end,
-      },
-    },
-  },
-  {
-    "WhoIsSethDaniel/mason-tool-installer.nvim",
-    opts = {
-      ensure_installed = { "stylua", "prettier", "eslint_d" },
-    },
-  },
-  {
     "neovim/nvim-lspconfig",
+    dependencies = { "hrsh7th/cmp-nvim-lsp" },
     config = function()
+      vim.lsp.config("*", {
+        capabilities = require("cmp_nvim_lsp").default_capabilities(),
+      })
       vim.lsp.config("lua_ls", {
         settings = {
           Lua = {
@@ -62,7 +48,23 @@ return {
     end,
   },
   {
+    -- nvim-lspconfig の config のあとで enable する
+    "mason-org/mason-lspconfig.nvim",
+    dependencies = { "mason-org/mason.nvim", "neovim/nvim-lspconfig" },
+    opts = {
+      ensure_installed = { "ts_ls", "lua_ls" },
+    },
+  },
+  {
+    "WhoIsSethDaniel/mason-tool-installer.nvim",
+    dependencies = { "mason-org/mason.nvim" },
+    opts = {
+      ensure_installed = { "tree-sitter-cli", "stylua", "prettier", "eslint_d" },
+    },
+  },
+  {
     "seblyng/roslyn.nvim",
+    dependencies = { "neovim/nvim-lspconfig" },
     ---@module 'roslyn.config'
     ---@type RoslynNvimConfig
     opts = {

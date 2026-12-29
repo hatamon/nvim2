@@ -4,6 +4,7 @@ return {
     "hrsh7th/nvim-cmp",
     dependencies = {
       "hrsh7th/cmp-nvim-lsp", -- LSPからの補完
+      "hrsh7th/cmp-path", -- パス補完
       "L3MON4D3/LuaSnip", -- スニペットエンジン
       "saadparwaiz1/cmp_luasnip", -- スニペットの補完
       "onsails/lspkind.nvim", -- アイコン表示
@@ -33,11 +34,11 @@ return {
           end, { "i", "s" }),
         }),
         sources = cmp.config.sources({
-          { name = "nvim_lsp", group_index = 2 },
-          { name = "luasnip", group_index = 2 },
-          { name = "path", group_index = 2 },
+          { name = "nvim_lsp" },
+          { name = "luasnip" },
+          { name = "path" },
         }, {
-          { name = "buffer", group_index = 2 },
+          { name = "buffer" },
         }),
         formatting = {
           format = lspkind.cmp_format({

@@ -4,6 +4,7 @@
 -- ==========================================
 vim.g.mapleader = " "
 vim.g.maplocalleader = " "
+vim.opt.ignorecase = true
 vim.opt.smartcase = true -- 大文字が混じってたら区別する
 vim.opt.smartindent = true -- 自動インデント
 vim.opt.tabstop = 4 -- タブ幅

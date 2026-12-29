@@ -69,8 +69,12 @@ return {
       code_action = "<cmd>lua vim.lsp.buf.code_action()<cr>",
       diagnostic_current_line = "<cmd>lua vim.diagnostic.open_float()<cr>",
       diagnostic_current_buffer = "<cmd>Telescope diagnostics<cr>",
-      diagnostic_prev_error = "<cmd>lua vim.diagnostic.goto_prev()<cr>",
-      diagnostic_next_error = "<cmd>lua vim.diagnostic.goto_next()<cr>",
+      diagnostic_prev_error = function()
+        vim.diagnostic.jump({ count = -1 })
+      end,
+      diagnostic_next_error = function()
+        vim.diagnostic.jump({ count = 1 })
+      end,
     },
   },
   git = {

@@ -1,20 +1,44 @@
+local MAX_HIGHLIGHT_BYTES = 512 * 1024
+
+local function start_highlight(buf)
+  local path = vim.api.nvim_buf_get_name(buf)
+  if path ~= "" then
+    local ok, stat = pcall(vim.uv.fs_stat, path)
+    if ok and stat and stat.size > MAX_HIGHLIGHT_BYTES then
+      return
+    end
+  end
+
+  local filetype = vim.bo[buf].filetype
+  if filetype == "" then
+    return
+  end
+
+  local lang = vim.treesitter.language.get_lang(filetype) or filetype
+  local ok, added = pcall(vim.treesitter.language.add, lang)
+  if not ok or not added then
+    return
+  end
+  pcall(vim.treesitter.start, buf, lang)
+end
+
 return {
   {
     "nvim-treesitter/nvim-treesitter",
+    branch = "main",
+    lazy = false,
     build = ":TSUpdate",
-    branch = "master",
-    opts = {
-      ensure_installed = { "lua", "vim", "typescript", "tsx", "c_sharp", "markdown" },
-      highlight = {
-        enable = true,
-        -- 生成コードや巨大ファイルで TS ハイライトが効きにくい & 重い場合がある
-        disable = function(_, buf)
-          local path = vim.api.nvim_buf_get_name(buf)
-          local ok, st = pcall(vim.uv.fs_stat, path)
-          return ok and st and st.size > 512 * 1024
+    config = function()
+      require("nvim-treesitter").install({ "lua", "vim", "typescript", "tsx", "c_sharp", "markdown" })
+
+      local group = vim.api.nvim_create_augroup("user_treesitter", { clear = true })
+      vim.api.nvim_create_autocmd("FileType", {
+        group = group,
+        callback = function(args)
+          start_highlight(args.buf)
         end,
-      },
-    },
+      })
+    end,
   },
   {
     "nvim-treesitter/nvim-treesitter-context",

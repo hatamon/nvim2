@@ -7,17 +7,21 @@ return {
 
     local eslint_d = lint.linters.eslint_d
 
-    local getCwd = function()
+    local function get_cwd()
       -- 現在のバッファがあるディレクトリから、.eslintrcを探してその場所をcwdにする
-      return vim.fs.dirname(vim.fs.find({
+      local found = vim.fs.find({
         ".eslintrc",
         ".eslintrc.js",
         ".eslintrc.json",
         "eslint.config.js",
         "package.json",
-      }, { upward = true, path = vim.api.nvim_buf_get_name(0) })[1])
+      }, { upward = true, path = vim.api.nvim_buf_get_name(0) })[1]
+      if not found then
+        return vim.uv.cwd()
+      end
+      return vim.fs.dirname(found)
     end
-    eslint_d.cwd = getCwd()
+    eslint_d.cwd = get_cwd
     eslint_d.args = vim.list_extend(eslint_d.args or {}, {
       "--rule",
       '"prettier/prettier": [ "error", { "endOfLine": "auto", "insertFinalNewline": "true" }]',
@@ -30,9 +34,9 @@ return {
       typescriptreact = { "eslint_d" },
     }
 
-    -- 保存時やバッファを離れた時に実行
+    -- 保存時、読み込み時、インサートを抜けた時に実行
     local lint_augroup = vim.api.nvim_create_augroup("lint", { clear = true })
-    vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost", "InsertLeave", "CursorHold" }, {
+    vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost", "InsertLeave" }, {
       group = lint_augroup,
       callback = function()
         lint.try_lint()

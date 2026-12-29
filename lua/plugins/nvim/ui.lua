@@ -129,7 +129,7 @@ return {
       -- v3 の新しい書き方: add を使ってグループを定義
       wk.add({
         { "<leader>f", group = "Find" },
-        { "<leader>h", group = "Git/Hunk" },
+        { "<leader>g", group = "Git" },
         { "<leader>c", group = "Code" },
         { "<leader>x", desc = "Close Buffer" }, -- 直接説明も書ける
       })
@@ -192,8 +192,7 @@ return {
     keys = require("config.keymaps.helper").get_keys_for("toggleterm"),
     version = "*",
     opts = {
-      shell = (jit.os == "Windows") and "pwsh" or null,
-      shellcmdflag = (jit.os == "Windows") and "-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command" or null,
+      shell = jit.os == "Windows" and "pwsh" or nil,
       size = 20,
       direction = "float", -- デフォルトをフロートに設定
       float_opts = {
