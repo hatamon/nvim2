@@ -5,8 +5,6 @@ return {
   config = function()
     local lint = require("lint")
 
-    local eslint_d = lint.linters.eslint_d
-
     local function get_cwd()
       -- 現在のバッファがあるディレクトリから、.eslintrcを探してその場所をcwdにする
       local found = vim.fs.find({
@@ -21,11 +19,6 @@ return {
       end
       return vim.fs.dirname(found)
     end
-    eslint_d.cwd = get_cwd
-    eslint_d.args = vim.list_extend(eslint_d.args or {}, {
-      "--rule",
-      '"prettier/prettier": [ "error", { "endOfLine": "auto", "insertFinalNewline": "true" }]',
-    })
 
     lint.linters_by_ft = {
       javascript = { "eslint_d" },
@@ -39,7 +32,8 @@ return {
     vim.api.nvim_create_autocmd({ "BufWritePost", "BufReadPost", "InsertLeave" }, {
       group = lint_augroup,
       callback = function()
-        lint.try_lint()
+        -- nvim-lint の cwd は文字列のみ対応なので、実行のたびに計算して渡す
+        lint.try_lint(nil, { cwd = get_cwd() })
       end,
     })
   end,

@@ -20,7 +20,16 @@ return {
             horizontal = { preview_width = 0.5 },
           },
           -- ファイル検索から除外するもの
-          file_ignore_patterns = { "node_modules", ".git/", "bin/", "obj/" },
+          -- Lua パターン。Windows の "\" と Linux の "/" の両方に、パス先頭と途中の両方で一致させる
+          file_ignore_patterns = {
+            "node_modules",
+            "^%.git[/\\]",
+            "[/\\]%.git[/\\]",
+            "^bin[/\\]",
+            "[/\\]bin[/\\]",
+            "^obj[/\\]",
+            "[/\\]obj[/\\]",
+          },
           path_display = { "filename_first" },
         },
       })

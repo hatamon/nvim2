@@ -15,16 +15,6 @@ return {
       cs = { lsp_format = "fallback" },
       -- ほか必要に応じて
     },
-    formatters = {
-      prettier = {
-        command = function(ctx)
-          -- プロジェクトローカルの prettier を上向き探索
-          local prettier = vim.fs.find("node_modules/.bin/prettier", { upward = true, path = ctx.filename })[1]
-          return prettier or "prettier" -- 見つからなければ PATH のを使用
-        end,
-        args = { "--stdin-filepath", "$FILENAME" },
-        stdin = true,
-      },
-    },
+    -- prettier は conform の標準設定が node_modules 内を優先し、なければ PATH のものを使う
   },
 }

@@ -5,6 +5,7 @@ return {
     dependencies = {
       "hrsh7th/cmp-nvim-lsp", -- LSPからの補完
       "hrsh7th/cmp-path", -- パス補完
+      "hrsh7th/cmp-buffer", -- バッファ内の単語補完
       "L3MON4D3/LuaSnip", -- スニペットエンジン
       "saadparwaiz1/cmp_luasnip", -- スニペットの補完
       "onsails/lspkind.nvim", -- アイコン表示
