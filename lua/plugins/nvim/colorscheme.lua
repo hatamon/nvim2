@@ -33,7 +33,7 @@ return {
               information = { "underline" },
             },
           },
-          telescope = { enabled = true },
+          snacks = { enabled = true },
           bufferline = true,
         },
       })

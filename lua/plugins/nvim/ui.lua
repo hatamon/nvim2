@@ -1,4 +1,8 @@
 -- lua/plugins/ui.lua (lazy.nvim用)
+local function delete_buffer(bufnr)
+  require("snacks").bufdelete(bufnr)
+end
+
 return {
   -- File Tree
   {
@@ -76,8 +80,8 @@ return {
               separator = true,
             },
           },
-          close_command = "Bdelete %d",
-          right_mouse_command = "Bdelete %d",
+          close_command = delete_buffer,
+          right_mouse_command = delete_buffer,
         },
       })
     end,
@@ -134,70 +138,5 @@ return {
         { "<leader>x", desc = "Close Buffer" }, -- 直接説明も書ける
       })
     end,
-  },
-
-  -- バッファを賢く消すプラグイン
-  {
-    "famiu/bufdelete.nvim",
-    cmd = require("config.keymaps.helper").get_cmd_for("bufdelete"),
-    keys = require("config.keymaps.helper").get_keys_for("bufdelete"),
-    config = function()
-      -- すべてのバッファを Bdelete で閉じるコマンド
-      vim.api.nvim_create_user_command("BdeleteAll", function()
-        -- 現在ロードされている全バッファを取得
-        local buffers = vim.api.nvim_list_bufs()
-
-        for _, bufnr in ipairs(buffers) do
-          -- バッファが有効（存在する）かつ、リストに表示されるものだけ対象にする
-          if vim.api.nvim_buf_is_valid(bufnr) and vim.bo[bufnr].buflisted then
-            -- Bdelete を実行。未保存なら停止するように force は false に
-            -- もし強制したいなら、pcall 内のコマンドを "Bdelete!" に変えてね
-            local success, err = pcall(function()
-              vim.cmd("Bdelete " .. bufnr)
-            end)
-
-            if not success then
-              -- 未保存ファイルなどで失敗した場合はメッセージを出す
-              print("Skipped: " .. vim.fn.bufname(bufnr) .. " (unsaved?)")
-            end
-          end
-        end
-        print("All buffers processed with Bdelete!")
-      end, {})
-
-      vim.api.nvim_create_user_command("BdeleteOthers", function()
-        local current_buf = vim.api.nvim_get_current_buf()
-        local buffers = vim.api.nvim_list_bufs()
-
-        for _, bufnr in ipairs(buffers) do
-          -- 1. 現在のバッファではない
-          -- 2. 有効なバッファである
-          -- 3. バッファリストに載っている（ファイルである）
-          if bufnr ~= current_buf and vim.api.nvim_buf_is_valid(bufnr) and vim.bo[bufnr].buflisted then
-            -- Bdelete を実行（未保存があれば停止する安全設計）
-            pcall(function()
-              vim.cmd("Bdelete " .. bufnr)
-            end)
-          end
-        end
-        print("Only this buffer left!")
-      end, {})
-    end,
-  },
-
-  -- toogle term
-  {
-    "akinsho/toggleterm.nvim",
-    cmd = require("config.keymaps.helper").get_cmd_for("toggleterm"),
-    keys = require("config.keymaps.helper").get_keys_for("toggleterm"),
-    version = "*",
-    opts = {
-      shell = jit.os == "Windows" and "pwsh" or nil,
-      size = 20,
-      direction = "float", -- デフォルトをフロートに設定
-      float_opts = {
-        border = "curved", -- 角丸でおしゃれに
-      },
-    },
   },
 }

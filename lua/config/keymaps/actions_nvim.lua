@@ -2,6 +2,22 @@ local function utils()
   return require("config.keymaps.actions_utils")
 end
 
+local function picker(source)
+  return function()
+    require("snacks").picker[source]()
+  end
+end
+
+-- snacks のターミナルは cwd ごとに別物になるため、開いた時の cwd を覚えておき、:cd 後も同じものを開閉する
+local terminal_cwd
+local function toggle_terminal()
+  local terminal = require("snacks").terminal
+  if #terminal.list() == 0 then
+    terminal_cwd = vim.fn.getcwd()
+  end
+  terminal.toggle(nil, { cwd = terminal_cwd })
+end
+
 return {
   general = {
     actions = {
@@ -22,23 +38,21 @@ return {
       buffer_prev = "<cmd>BufferLineCyclePrev<cr>",
     },
   },
-  toggleterm = {
-    cmd = { "ToggleTerm" },
+  terminal = {
     actions = {
-      terminal_toggle = "<cmd>ToggleTerm<cr>",
+      terminal_toggle = toggle_terminal,
       terminal_normal = "<C-\\><C-n>",
     },
   },
-  telescope = {
-    cmd = { "Telescope" },
+  picker = {
     actions = {
-      find_files = "<cmd>Telescope find_files<cr>",
-      live_grep = "<cmd>Telescope live_grep<cr>",
-      grep_string = "<cmd>Telescope grep_string<cr>",
-      buffers = "<cmd>Telescope buffers<cr>",
-      help_tags = "<cmd>Telescope help_tags<cr>",
-      oldfiles = "<cmd>Telescope oldfiles<cr>",
-      resume = "<cmd>Telescope resume<cr>",
+      find_files = picker("files"),
+      live_grep = picker("grep"),
+      grep_string = picker("grep_word"),
+      buffers = picker("buffers"),
+      help_tags = picker("help"),
+      oldfiles = picker("recent"),
+      resume = picker("resume"),
     },
   },
   neotree = {
@@ -49,26 +63,29 @@ return {
     },
   },
   bufdelete = {
-    cmd = { "Bdelete" },
     actions = {
-      buffer_delete = "<cmd>Bdelete<cr>",
-      buffer_delete_all = "<cmd>BdeleteAll<cr>",
-      buffer_delete_others = "<cmd>BdeleteOthers<cr>"
+      buffer_delete = function()
+        require("snacks").bufdelete()
+      end,
+      buffer_delete_all = function()
+        require("snacks").bufdelete.all()
+      end,
+      buffer_delete_others = function()
+        require("snacks").bufdelete.other()
+      end,
     },
   },
   lsp = {
     actions = {
       buffer_format = "<cmd>lua require('conform').format({ timeout_ms = 5000 })<cr>",
       definition_go = "<cmd>lua vim.lsp.buf.definition()<cr>",
-      implementation_go = "<cmd>Telescope lsp_implementations<cr>",
-      find_references = function()
-        require("telescope.builtin").lsp_references()
-      end,
+      implementation_go = picker("lsp_implementations"),
+      find_references = picker("lsp_references"),
       hover = "<cmd>lua vim.lsp.buf.hover()<cr>",
       rename = "<cmd>lua vim.lsp.buf.rename()<cr>",
       code_action = "<cmd>lua vim.lsp.buf.code_action()<cr>",
       diagnostic_current_line = "<cmd>lua vim.diagnostic.open_float()<cr>",
-      diagnostic_current_buffer = "<cmd>Telescope diagnostics<cr>",
+      diagnostic_current_buffer = picker("diagnostics"),
       diagnostic_prev_error = function()
         vim.diagnostic.jump({ count = -1 })
       end,

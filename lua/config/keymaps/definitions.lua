@@ -15,13 +15,13 @@ return {
     { "L", "buffer_next", "Next Buffer" },
     { "H", "buffer_prev", "Prev Buffer" },
   },
-  toggleterm = {
+  terminal = {
     { "<leader>t", "terminal_toggle", "Toggle Terminal" },
     { "<C-\\>", "terminal_toggle", "Toggle Terminal", mode = "t" },
     { "<C-\\>", "terminal_toggle", "Toggle Terminal" },
     { "<C-]>", "terminal_normal", "Nomarl Mode Terminal ", mode = "t" },
   },
-  telescope = {
+  picker = {
     { "<leader>ff", "find_files", "Find Files" },
     { "<leader>fg", "live_grep", "Live Grep" },
     { "<leader>fG", "grep_string", "Grep String" },

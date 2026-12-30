@@ -14,7 +14,7 @@ return {
 
       autopairs.setup({
         check_ts = true, -- Treesitterを使って精度を上げる（後で効いてくるよ！）
-        disable_filetype = { "TelescopePrompt" }, -- 検索窓では無効化
+        disable_filetype = { "snacks_picker_input" }, -- 検索窓では無効化
       })
 
       -- nvim-cmp との連携設定（ここがCursorっぽさの鍵！）

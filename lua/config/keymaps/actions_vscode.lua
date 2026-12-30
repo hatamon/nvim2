@@ -33,14 +33,14 @@ return {
       buffer_prev = call("workbench.action.previousEditor"),
     },
   },
-  toggleterm = {
+  terminal = {
     actions = {
       terminal_toggle = call("workbench.action.terminal.toggleTerminal"),
       -- actions_nvim の <C-\><C-n> と同様（ターミナルモードでノーマルへ）
       terminal_normal = "<C-\\><C-n>",
     },
   },
-  telescope = {
+  picker = {
     actions = {
       find_files = call("workbench.action.quickOpen"),
       live_grep = call("workbench.view.search"),
